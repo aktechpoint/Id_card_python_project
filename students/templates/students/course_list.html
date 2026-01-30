@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-10">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-3xl font-bold">Courses</h1>
+      <div class="space-x-2">
+        <a href="#" class="bg-emerald-600 text-white px-4 py-2 rounded">Upcoming New Batch</a>
+        {% if is_admin %}
+        <a href="{% url 'students:dashboard' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Admin Dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-sm text-gray-600">
+        Showing {{ start_index|add:1 }}–{{ start_index|add:page_obj.object_list|length }} of {{ page_obj.paginator.count }}
+      </div>
+      <form method="get">
+        <label class="text-sm text-gray-600 mr-2">Per page</label>
+        <select name="per_page" onchange="this.form.submit()" class="border rounded px-2 py-1">
+          <option value="10" {% if per_page == '10' %}selected{% endif %}>10</option>
+          <option value="20" {% if per_page == '20' %}selected{% endif %}>20</option>
+          <option value="30" {% if per_page == '30' %}selected{% endif %}>30</option>
+          <option value="50" {% if per_page == '50' %}selected{% endif %}>50</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded shadow">
+      <table class="min-w-full text-left">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-4 py-2">#</th>
+            <th class="px-4 py-2">Title</th>
+            <th class="px-4 py-2">Start Date</th>
+            <th class="px-4 py-2">Price</th>
+            <th class="px-4 py-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for course in page_obj %}
+          <tr class="border-t">
+            <td class="px-4 py-2">{{ forloop.counter0|add:start_index|add:1 }}</td>
+            <td class="px-4 py-2">
+              <a href="{% url 'students:course_detail' course.slug %}" class="text-blue-600 hover:underline">{{ course.title }}</a>
+            </td>
+            <td class="px-4 py-2">{{ course.start_date|date:'M d, Y' }}</td>
+            <td class="px-4 py-2">₹ {{ course.price }}</td>
+            <td class="px-4 py-2">
+              <a href="#" class="bg-emerald-600 text-white px-3 py-1 rounded text-sm">Upcoming New Batch</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="px-4 py-6 text-center text-gray-600">No courses available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex items-center justify-between mt-4">
+      <div class="text-sm text-gray-600">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>
+      <div class="space-x-2">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}" class="px-3 py-1 border rounded">Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&per_page={{ per_page }}" class="px-3 py-1 border rounded">Next</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Card grid preview for nicer browsing -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-8">
+      {% for course in page_obj %}
+      <a href="{% url 'students:course_detail' course.slug %}" class="block bg-white rounded shadow hover:shadow-lg transition">
+        {% if course.thumbnail %}
+        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-40 object-cover rounded-t">
+        {% endif %}
+        <div class="p-4">
+          <h2 class="text-xl font-semibold">{{ course.title }}</h2>
+          <div class="text-sm text-gray-600 mt-1">Start: {{ course.start_date|date:'M d, Y' }}</div>
+          <div class="mt-2 font-semibold text-blue-700">₹ {{ course.price }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

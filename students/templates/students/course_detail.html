@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-10">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="bg-white rounded shadow p-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          {% if course.thumbnail %}
+          <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-64 object-cover rounded">
+          {% endif %}
+          {% if course.images.all %}
+          <div class="grid grid-cols-4 gap-2 mt-3">
+            {% for img in course.images.all %}
+            <img src="{{ img.image.url }}" alt="{{ img.caption }}" class="w-full h-20 object-cover rounded">
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">{{ course.title }}</h1>
+          <div class="text-blue-700 font-semibold mt-2">₹ {{ course.price }}</div>
+          {% if course.description %}
+          <div class="prose max-w-none mt-4">{{ course.description|linebreaks }}</div>
+          {% endif %}
+
+          {% if course.syllabus_pdf %}
+          <a href="{{ course.syllabus_pdf.url }}" class="inline-block mt-4 bg-blue-600 text-white px-4 py-2 rounded" download>
+            Download Syllabus (PDF)
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="mt-8">
+        <h2 class="text-2xl font-semibold mb-3">Student Reviews</h2>
+        <div class="space-y-4">
+          {% for r in course.reviews.all %}
+          {% if r.is_approved %}
+          <div class="border rounded p-3">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">{{ r.student_name }}</div>
+              <div class="text-yellow-500">⭐ {{ r.rating }}/5</div>
+            </div>
+            <div class="text-gray-700 mt-1">{{ r.comment }}</div>
+            <div class="text-xs text-gray-500 mt-1">{{ r.created_at|date:"M d, Y" }}</div>
+          </div>
+          {% endif %}
+          {% empty %}
+          <p>No reviews yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

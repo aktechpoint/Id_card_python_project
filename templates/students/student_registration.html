@@ -1,0 +1,418 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration Form{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- Progress Bar -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold" id="step1-indicator">1</div>
+            <span class="ml-2 text-sm font-medium text-gray-700">Basic Info</span>
+          </div>
+          <div class="w-12 h-0.5 bg-gray-300"></div>
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center text-sm font-semibold" id="step2-indicator">2</div>
+            <span class="ml-2 text-sm font-medium text-gray-500">Details & Photo</span>
+          </div>
+          <div class="w-12 h-0.5 bg-gray-300"></div>
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center text-sm font-semibold" id="step3-indicator">3</div>
+            <span class="ml-2 text-sm font-medium text-gray-500">Preview</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <form id="registration-form" method="post" action="{% url 'students:student_submit' %}" enctype="multipart/form-data" class="bg-white rounded-lg shadow-xl p-8">
+      {% csrf_token %}
+      <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">Student Registration Form</h1>
+      
+      <!-- Step 1: Basic Information -->
+      <div id="step1" class="step-content">
+        <h2 class="text-2xl font-semibold mb-6 text-gray-800">Basic Information</h2>
+        <div id="basic-form" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+              <input type="text" name="name" id="name" required 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder="Enter student's full name">
+            </div>
+            
+            <!-- Roll Number -->
+            <div>
+              <label for="roll_no" class="block text-sm font-medium text-gray-700 mb-2">Roll Number *</label>
+              <input type="text" name="roll_no" id="roll_no" required 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder="Enter roll number">
+            </div>
+            
+            <!-- Program / Class -->
+            <div>
+              <label for="class_name" class="block text-sm font-medium text-gray-700 mb-2">Class *</label>
+              <select name="class_name" id="class_name" required 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Select Program</option>
+                <option value="Bachelor (IT)">Bachelor (IT)</option>
+                <option value="Bachelor (Non-IT)">Bachelor (Non-IT)</option>
+                <option value="Diploma (IT)">Diploma (IT)</option>
+                <option value="Diploma (Non-IT)">Diploma (Non-IT)</option>
+                <option value="PG (IT)">PG (IT)</option>
+                <option value="PG (Non-IT)">PG (Non-IT)</option>
+              </select>
+            </div>
+            
+            <!-- Year (Section) -->
+            <div>
+              <label for="section" class="block text-sm font-medium text-gray-700 mb-2">Section *</label>
+              <select name="section" id="section" required 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Select Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+            
+            <!-- Father's Name -->
+            <div>
+              <label for="father_name" class="block text-sm font-medium text-gray-700 mb-2">Father's Name</label>
+              <input type="text" name="father_name" id="father_name" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder="Enter father's name">
+            </div>
+            
+            <!-- Mobile Number -->
+            <div>
+              <label for="mobile_no" class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+              <input type="tel" name="mobile_no" id="mobile_no" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder="Enter mobile number">
+            </div>
+
+            <!-- Blood Group -->
+            <div>
+              <label for="bloodGroutp" class="block text-sm font-medium text-gray-700 mb-2">Blood Group</label>
+              <select name="bloodGroutp" id="bloodGroutp" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Navigation -->
+          <div class="flex justify-end">
+            <button type="button" onclick="nextStep()" 
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+              Next: Details & Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Details, Address & Photo -->
+      <div id="step2" class="step-content hidden">
+        <h2 class="text-2xl font-semibold mb-6 text-gray-800">Details, Address & Photo</h2>
+        <div id="details-form" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <input type="email" name="email" id="email" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder="Enter email address">
+            </div>
+            
+            
+            
+            <!-- Address -->
+            <div>
+              <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+              <textarea name="address" id="address" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="Enter student's address"></textarea>
+            </div>
+          </div>
+          
+          <!-- Student Photo -->
+          <div>
+            <label for="image" class="block text-sm font-medium text-gray-700 mb-2">Student Photo *</label>
+            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+              <div class="space-y-1 text-center">
+                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                  <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="flex text-sm text-gray-600">
+                  <label for="image" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                    <span>Upload a file</span>
+                    <input id="image" name="image" type="file" class="sr-only" accept="image/*" capture="environment" required>
+                  </label>
+                  <p class="pl-1">or drag and drop</p>
+                </div>
+                <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+              </div>
+            </div>
+            <div id="image-preview" class="mt-4 hidden">
+              <img id="preview-img" src="" alt="Preview" class="w-32 h-32 object-cover rounded-lg mx-auto">
+            </div>
+          </div>
+          
+          <!-- Navigation -->
+          <div class="flex justify-between">
+            <button type="button" onclick="previousStep()" 
+                    class="bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition duration-200">
+              Previous: Basic Info
+            </button>
+            <button type="button" onclick="nextStep()" 
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+              Next: Preview
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Preview -->
+      <div id="step3" class="step-content hidden">
+        <h2 class="text-2xl font-semibold mb-6 text-gray-800">Preview & Submit</h2>
+        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+          <h3 class="text-lg font-semibold mb-4 text-gray-800">Student Information Summary</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div><strong>Name:</strong> <span id="preview-name"></span></div>
+            <div><strong>Roll Number:</strong> <span id="preview-roll"></span></div>
+            <div><strong>Class:</strong> <span id="preview-class"></span></div>
+            <div><strong>Section:</strong> <span id="preview-section"></span></div>
+            <div><strong>Father's Name:</strong> <span id="preview-father"></span></div>
+            <div><strong>Mobile:</strong> <span id="preview-mobile"></span></div>
+            <div><strong>Email:</strong> <span id="preview-email"></span></div>
+            <div><strong>Issue Date:</strong> <span id="preview-issue"></span></div>
+            <div><strong>Valid Till:</strong> <span id="preview-valid"></span></div>
+            <div><strong>Blood Group:</strong> <span id="preview-blood"></span></div>
+            <div><strong>Address:</strong> <span id="preview-address"></span></div>
+          </div>
+          <div class="mt-4">
+            <strong>Photo:</strong>
+            <div id="preview-photo" class="mt-2"></div>
+          </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="flex justify-between">
+          <button type="button" onclick="previousStep()" 
+                  class="bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition duration-200">
+            Previous: Details & Photo
+          </button>
+          <button type="button" onclick="submitForm()" 
+                  class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition duration-200">
+            Submit Registration
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+  <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+    <div class="mt-3 text-center">
+      <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+        <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-medium text-gray-900 mt-4">Registration Successful!</h3>
+      <p class="text-sm text-gray-500 mt-2">Your student information has been submitted successfully. It will be reviewed by administrators.</p>
+      <div class="mt-4">
+        <a href="{% url 'students:index' %}" 
+           class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">
+          Return to Home
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+// Image preview functionality
+document.getElementById('image').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('preview-img').src = e.target.result;
+      document.getElementById('image-preview').classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function nextStep() {
+  if (currentStep < totalSteps) {
+    if (validateCurrentStep()) {
+      currentStep++;
+      showStep(currentStep);
+      updateProgress();
+    }
+  }
+}
+
+function previousStep() {
+  if (currentStep > 1) {
+    currentStep--;
+    showStep(currentStep);
+    updateProgress();
+  }
+}
+
+function showStep(step) {
+  // Hide all steps
+  document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+  
+  // Show current step
+  document.getElementById(`step${step}`).classList.remove('hidden');
+}
+
+function updateProgress() {
+  // Update step indicators
+  for (let i = 1; i <= totalSteps; i++) {
+    const indicator = document.getElementById(`step${i}-indicator`);
+    if (i < currentStep) {
+      indicator.className = 'w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center text-sm font-semibold';
+    } else if (i === currentStep) {
+      indicator.className = 'w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold';
+    } else {
+      indicator.className = 'w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center text-sm font-semibold';
+    }
+  }
+  
+  // Update step labels
+  const stepLabels = document.querySelectorAll('.step-content h2');
+  stepLabels.forEach((label, index) => {
+    if (index + 1 === currentStep) {
+      label.classList.remove('text-gray-500');
+      label.classList.add('text-gray-800');
+    } else {
+      label.classList.remove('text-gray-800');
+      label.classList.add('text-gray-500');
+    }
+  });
+}
+
+function validateCurrentStep() {
+  if (currentStep === 1) {
+    const requiredFields = ['name', 'roll_no', 'class_name', 'section'];
+    for (let field of requiredFields) {
+      const value = document.getElementById(field).value.trim();
+      if (!value) {
+        alert(`Please fill in ${field.replace('_', ' ')}`);
+        return false;
+      }
+    }
+  } else if (currentStep === 2) {
+    const image = document.getElementById('image').files[0];
+    if (!image) {
+      alert('Please upload a student photo');
+      return false;
+    }
+  }
+  return true;
+}
+
+function updatePreview() {
+  // Update preview with form data
+  document.getElementById('preview-name').textContent = document.getElementById('name').value;
+  document.getElementById('preview-roll').textContent = document.getElementById('roll_no').value;
+  document.getElementById('preview-class').textContent = document.getElementById('class_name').value;
+  document.getElementById('preview-section').textContent = document.getElementById('section').value;
+  document.getElementById('preview-father').textContent = document.getElementById('father_name').value || 'Not provided';
+  document.getElementById('preview-mobile').textContent = document.getElementById('mobile_no').value || 'Not provided';
+  document.getElementById('preview-email').textContent = document.getElementById('email').value || 'Not provided';
+  const issueEl = document.getElementById('issue_date');
+  const validEl = document.getElementById('valid_till');
+  document.getElementById('preview-issue').textContent = issueEl ? (issueEl.value || 'Not provided') : 'Not provided';
+  document.getElementById('preview-valid').textContent = validEl ? (validEl.value || 'Not provided') : 'Not provided';
+  document.getElementById('preview-blood').textContent = document.getElementById('bloodGroutp').value || 'Not provided';
+  document.getElementById('preview-address').textContent = document.getElementById('address').value || 'Not provided';
+  
+  // Update photo preview
+  const imagePreview = document.getElementById('image-preview');
+  if (!imagePreview.classList.contains('hidden')) {
+    document.getElementById('preview-photo').innerHTML = '<img src="' + document.getElementById('preview-img').src + '" alt="Student Photo" class="w-32 h-32 object-cover rounded-lg">';
+  }
+}
+
+function submitForm() {
+  // Update preview before showing
+  updatePreview();
+  
+  // Collect all form data
+  const formData = new FormData();
+  formData.append('name', document.getElementById('name').value);
+  formData.append('roll_no', document.getElementById('roll_no').value);
+  formData.append('class_name', document.getElementById('class_name').value);
+  formData.append('section', document.getElementById('section').value);
+  formData.append('father_name', document.getElementById('father_name').value);
+  formData.append('mobile_no', document.getElementById('mobile_no').value);
+  formData.append('email', document.getElementById('email').value);
+  // Public form excludes dates; admin sets later
+  formData.append('bloodGroutp', document.getElementById('bloodGroutp').value);
+  formData.append('address', document.getElementById('address').value);
+  
+  const imageFile = document.getElementById('image').files[0];
+  if (imageFile) {
+    formData.append('image', imageFile);
+  }
+  
+  // Submit form data (AJAX)
+  fetch(document.getElementById('registration-form').action, {
+    method: 'POST',
+    body: formData,
+    headers: {
+      'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+      'X-Requested-With': 'XMLHttpRequest'
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      if (data.redirect && data.url) {
+        window.location.href = data.url;
+      } else {
+        document.getElementById('success-modal').classList.remove('hidden');
+      }
+    } else {
+      let message = data.error || 'Submission failed';
+      if (data.errors) {
+        try { message += "\n" + JSON.stringify(data.errors); } catch(e) {}
+      }
+      alert('Error submitting form: ' + message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Error submitting form. Please try again.');
+  });
+}
+
+// Initialize
+updateProgress();
+</script>
+{% endblock %}

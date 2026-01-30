@@ -1,0 +1,17 @@
+<!-- students/templates/students/confirm_send_email.html -->
+{% extends "base.html" %}
+{% block title %}Send Emails{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl">
+	<h1 class="text-xl font-semibold mb-4">Send ID Cards by Email?</h1>
+	<p class="mb-4">Email the generated cards to students who have an email address.</p>
+	<form method="post" action="{% url 'students:send_idcards_email' %}">
+		{% csrf_token %}
+		{% for id in student_ids %}<input type="hidden" name="student_ids" value="{{ id }}">{% endfor %}
+		<div class="flex gap-2">
+			<button class="bg-blue-600 text-white px-4 py-2 rounded">Send Emails</button>
+			<a href="{% url 'students:student_list' %}" class="px-4 py-2 border rounded">Skip</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

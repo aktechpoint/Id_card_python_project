@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Register Student{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md mt-10">
+  <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Student Registration</h2>
+
+  <form method="post" enctype="multipart/form-data" class="space-y-8">
+    {% csrf_token %}
+
+    <!-- Show form errors -->
+    {% if form.errors %}
+      <div class="bg-red-100 text-red-700 p-4 rounded">
+        <ul class="list-disc ml-5">
+          {% for field, errors in form.errors.items %}
+            {% for error in errors %}
+              <li><strong>{{ field|title }}:</strong> {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- SECTION 1: Basic Info -->
+    <div class="border border-gray-200 p-6 rounded-lg shadow-sm">
+      <h3 class="text-xl font-semibold mb-4 text-gray-700">Basic Information</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="id_name" class="block text-sm font-medium text-gray-700">Full Name</label>
+          <input type="text" name="name" id="id_name" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.name.value|default:'' }}">
+        </div>
+        <div>
+          <label for="id_roll_no" class="block text-sm font-medium text-gray-700">Roll No</label>
+          <input type="text" name="roll_no" id="id_roll_no" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.roll_no.value|default:'' }}">
+        </div>
+        <div>
+          <label for="id_class_name" class="block text-sm font-medium text-gray-700">Class</label>
+          <input type="text" name="class_name" id="id_class_name" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.class_name.value|default:'' }}">
+        </div>
+        <div>
+          <label for="id_section" class="block text-sm font-medium text-gray-700">Section</label>
+          <input type="text" name="section" id="id_section" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.section.value|default:'' }}">
+        </div>
+        <div class="md:col-span-2">
+          <label for="id_father_name" class="block text-sm font-medium text-gray-700">Father's Name</label>
+          <input type="text" name="father_name" id="id_father_name" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.father_name.value|default:'' }}">
+        </div>
+        <div class="md:col-span-2">
+          <label for="id_image" class="block text-sm font-medium text-gray-700">Student Photo</label>
+          <input type="file" name="image" id="id_image" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Login Info -->
+    <div class="border border-gray-200 p-6 rounded-lg shadow-sm">
+      <h3 class="text-xl font-semibold mb-4 text-gray-700">Login Information</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="id_username" class="block text-sm font-medium text-gray-700">Username</label>
+          <input type="text" name="username" id="id_username" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.username.value|default:'' }}">
+        </div>
+        <div>
+          <label for="id_email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" name="email" id="id_email" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300" value="{{ form.email.value|default:'' }}">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Password Info -->
+    <div class="border border-gray-200 p-6 rounded-lg shadow-sm">
+      <h3 class="text-xl font-semibold mb-4 text-gray-700">Password</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="id_password1" class="block text-sm font-medium text-gray-700">Password</label>
+          <input type="password" name="password1" id="id_password1" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300">
+        </div>
+        <div>
+          <label for="id_password2" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+          <input type="password" name="password2" id="id_password2" class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-blue-300">
+        </div>
+      </div>
+      <p id="passwordError" class="text-red-600 text-sm mt-1 hidden">Passwords do not match.</p>
+    </div>
+
+    <!-- Submit -->
+    <button id="registerBtn" type="submit" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      Register
+    </button>
+  </form>
+
+  <div class="mt-6 text-sm text-center">
+    Already have an account? <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Login</a>
+  </div>
+</div>
+
+<script>
+  const password = document.getElementById("id_password1");
+  const confirmPassword = document.getElementById("id_password2");
+  const errorText = document.getElementById("passwordError");
+  const registerBtn = document.getElementById("registerBtn");
+
+  function validatePassword() {
+    if (password.value !== confirmPassword.value || password.value === "") {
+      errorText.classList.remove("hidden");
+      registerBtn.disabled = true;
+    } else {
+      errorText.classList.add("hidden");
+      registerBtn.disabled = false;
+    }
+  }
+
+  password.addEventListener("input", validatePassword);
+  confirmPassword.addEventListener("input", validatePassword);
+</script>
+{% endblock %}

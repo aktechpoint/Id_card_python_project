@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-5 gap-4 mb-6">
+	<div class="bg-white p-4 rounded shadow"><div class="text-gray-500 text-sm">Total Students</div><div class="text-2xl font-semibold">{{ total_students }}</div></div>
+	<div class="bg-white p-4 rounded shadow"><div class="text-gray-500 text-sm">Approved</div><div class="text-2xl font-semibold">{{ total_approved }}</div></div>
+	<div class="bg-white p-4 rounded shadow"><div class="text-gray-500 text-sm">Cards Generated</div><div class="text-2xl font-semibold">{{ total_cards_generated }}</div></div>
+	<div class="bg-white p-4 rounded shadow"><div class="text-gray-500 text-sm">Emails Sent</div><div class="text-2xl font-semibold">{{ total_cards_emailed }}</div></div>
+	<div class="bg-white p-4 rounded shadow"><div class="text-gray-500 text-sm">Printed</div><div class="text-2xl font-semibold">{{ total_cards_printed }}</div></div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+	<div class="bg-white p-4 rounded shadow">
+		<h3 class="font-semibold mb-2">Students by Class</h3>
+		<canvas id="chartByClass" height="160"></canvas>
+	</div>
+	<div class="bg-white p-4 rounded shadow">
+		<h3 class="font-semibold mb-2">Students by Section</h3>
+		<canvas id="chartBySection" height="160"></canvas>
+	</div>
+	<div class="bg-white p-4 rounded shadow">
+		<h3 class="font-semibold mb-2">Monthly Registrations</h3>
+		<canvas id="chartMonthly" height="160"></canvas>
+	</div>
+	<div class="bg-white p-4 rounded shadow">
+		<h3 class="font-semibold mb-2">Generated vs Emailed</h3>
+		<canvas id="chartGenEmail" height="160"></canvas>
+	</div>
+</div>
+
+<div class="bg-white p-4 rounded shadow mt-6">
+	<div class="flex justify-between mb-3">
+		<h3 class="font-semibold">Recent Students</h3>
+		<a href="{% url 'students:student_list' %}" class="text-blue-700">View All</a>
+	</div>
+	<div class="overflow-x-auto">
+		<table class="min-w-full text-sm">
+			<thead class="bg-gray-100">
+				<tr><th class="text-left p-2">Name</th><th class="text-left p-2">Roll</th><th class="text-left p-2">Class</th><th class="text-left p-2">Section</th><th class="text-left p-2">Approved</th></tr>
+			</thead>
+			<tbody>
+				{% for s in recent_students %}
+				<tr class="border-b">
+					<td class="p-2"><a href="{% url 'students:student_detail' s.id %}" class="text-blue-700">{{ s.name }}</a></td>
+					<td class="p-2">{{ s.roll_no }}</td>
+					<td class="p-2">{{ s.class_name }}</td>
+					<td class="p-2">{{ s.section }}</td>
+					<td class="p-2">{{ s.is_approved|yesno:"Yes,No" }}</td>
+				</tr>
+				{% empty %}
+				<tr><td colspan="5" class="p-4">No data.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Debug: Log the data to console
+    console.log('Chart data:', {
+        byClass: {{ by_class|safe }},
+        bySection: {{ by_section|safe }},
+        monthlyRegs: {{ monthly_regs|safe }},
+        genVsEmail: {{ gen_vs_email|safe }}
+    });
+
+    // Students by Class Chart
+    const byClassData = {{ by_class|safe }};
+    if (byClassData && byClassData.length > 0) {
+        new Chart(document.getElementById('chartByClass'), {
+            type: 'bar',
+            data: {
+                labels: byClassData.map(x => x.class_name || 'Unknown'),
+                datasets: [{
+                    label: 'Students',
+                    data: byClassData.map(x => x.c),
+                    backgroundColor: '#60a5fa'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // Students by Section Chart
+    const bySectionData = {{ by_section|safe }};
+    if (bySectionData && bySectionData.length > 0) {
+        new Chart(document.getElementById('chartBySection'), {
+            type: 'bar',
+            data: {
+                labels: bySectionData.map(x => x.section || 'Unknown'),
+                datasets: [{
+                    label: 'Students',
+                    data: bySectionData.map(x => x.c),
+                    backgroundColor: '#34d399'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // Monthly Registrations Chart
+    const monthlyData = {{ monthly_regs|safe }};
+    if (monthlyData && monthlyData.length > 0) {
+        new Chart(document.getElementById('chartMonthly'), {
+            type: 'line',
+            data: {
+                labels: monthlyData.map(x => x.m ? new Date(x.m).toLocaleDateString() : ''),
+                datasets: [{
+                    label: 'Registrations',
+                    data: monthlyData.map(x => x.c),
+                    borderColor: '#f59e0b',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // Generated vs Emailed Chart
+    const genEmailData = {{ gen_vs_email|safe }};
+    if (genEmailData && genEmailData.length > 0) {
+        new Chart(document.getElementById('chartGenEmail'), {
+            type: 'line',
+            data: {
+                labels: genEmailData.map(x => x.m ? new Date(x.m).toLocaleDateString() : ''),
+                datasets: [{
+                    label: 'Generated',
+                    data: genEmailData.map(x => x.g),
+                    borderColor: '#10b981',
+                    fill: false
+                }, {
+                    label: 'Emailed',
+                    data: genEmailData.map(x => x.e),
+                    borderColor: '#3b82f6',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

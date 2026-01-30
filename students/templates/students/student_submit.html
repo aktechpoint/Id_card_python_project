@@ -1,0 +1,13 @@
+<!-- students/templates/students/student_submit.html -->
+{% extends "students/base.html" %}
+{% block title %}Submit Details{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-2xl">
+	<h1 class="text-xl font-semibold mb-4">Submit Your Details</h1>
+	<form method="post" enctype="multipart/form-data" class="space-y-4">
+		{% csrf_token %}
+		{{ form.as_p }}
+		<button name="preview" value="1" class="bg-emerald-600 text-white px-4 py-2 rounded">Preview</button>
+	</form>
+</div>
+{% endblock %}

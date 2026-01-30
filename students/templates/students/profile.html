@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">My Profile</h2>
+
+<div class="bg-white shadow rounded p-6 w-1/2">
+    <!-- Profile Card -->
+    <div class="flex items-center space-x-4">
+        {% if user.profile.image %}
+            <img src="{{ user.profile.image.url }}" alt="Profile Image" class="w-24 h-24 rounded-full object-cover border">
+        {% else %}
+            <img src="https://via.placeholder.com/100" alt="Default Profile" class="w-24 h-24 rounded-full object-cover border">
+        {% endif %}
+        <div>
+            <h3 class="text-xl font-semibold">{{ user.username }}</h3>
+            <p class="text-gray-600">{{ user.email }}</p>
+            {% if user.profile.phone %}
+                <p class="text-gray-600">Phone: {{ user.profile.phone }}</p>
+            {% endif %}
+            {% if user.profile.address %}
+                <p class="text-gray-600">Address: {{ user.profile.address }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Edit Button -->
+    <div class="mt-4">
+        <a href="{% url 'students:edit_profile' %}"
+           class="px-4 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700">
+           Edit Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

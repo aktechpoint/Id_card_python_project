@@ -1,0 +1,96 @@
+<!-- students/templates/students/student_list.html -->
+{% extends "students/base.html" %}
+{% block title %}Student List{% endblock %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+	<form method="get" class="grid grid-cols-2 md:grid-cols-7 gap-3 mb-4">
+		<input type="text" name="class_name" value="{{ class_name }}" placeholder="Class" class="border p-2 rounded">
+		<input type="text" name="section" value="{{ section }}" placeholder="Section" class="border p-2 rounded">
+		<input type="text" name="roll_no" value="{{ roll_no }}" placeholder="Roll No" class="border p-2 rounded">
+		<select name="per_page" class="border p-2 rounded" onchange="this.form.submit()">
+			<option value="20" {% if per_page == '20' %}selected{% endif %}>20</option>
+			<option value="50" {% if per_page == '50' %}selected{% endif %}>50</option>
+			<option value="100" {% if per_page == '100' %}selected{% endif %}>100</option>
+		</select>
+		<select name="view" class="border p-2 rounded" onchange="this.form.submit()">
+			<option value="table" {% if view_mode == 'table' %}selected{% endif %}>Table</option>
+			<option value="cards" {% if view_mode == 'cards' %}selected{% endif %}>Cards</option>
+		</select>
+		<button class="bg-blue-600 text-white px-4 py-2 rounded">Filter</button>
+		{% if is_admin %}
+		<a href="{% url 'students:generate_cards_batch' %}?class_name={{ class_name }}&section={{ section }}&roll_no={{ roll_no }}" class="bg-emerald-600 text-white px-4 py-2 rounded text-center">Generate Cards (Filtered)</a>
+		{% endif %}
+	</form>
+
+	{% if view_mode == 'cards' %}
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+		{% for s in page_obj %}
+		<div class="border rounded p-4">
+			<div class="flex items-center gap-4">
+				<div class="w-16 h-20 bg-gray-100 flex items-center justify-center rounded overflow-hidden">
+					{% if s.image %}<img src="{{ s.image.url }}" class="w-full h-full object-cover">{% else %}No Photo{% endif %}
+				</div>
+				<div>
+					<div class="font-semibold">{{ forloop.counter0|add:start_index|add:1 }}. {{ s.name }}</div>
+					<div class="text-sm text-gray-600">Roll {{ s.roll_no }} • Class {{ s.class_name }}-{{ s.section }}</div>
+				</div>
+			</div>
+			<div class="mt-3 text-sm">Approved: {{ s.is_approved|yesno:"Yes,No" }}</div>
+			<div class="mt-3 flex gap-3 text-sm">
+				<a class="text-blue-700" href="{% url 'students:student_detail' s.id %}">View</a>
+				{% if is_admin %}
+				<a class="text-indigo-700" href="{% url 'students:student_edit' s.id %}">Edit</a>
+				<a class="text-red-700" href="{% url 'students:student_delete' s.id %}">Delete</a>
+				<a class="text-emerald-700" href="{% url 'students:generate_card' s.id %}">Generate ID</a>
+				{% endif %}
+			</div>
+		</div>
+		{% empty %}
+		<div class="col-span-full p-4 text-center">No students found.</div>
+		{% endfor %}
+	</div>
+	{% else %}
+	<div class="overflow-x-auto">
+		<table class="min-w-full text-sm">
+			<thead class="bg-gray-100">
+				<tr><th class="text-left p-2">#</th><th class="text-left p-2">Name</th><th class="text-left p-2">Roll</th><th class="text-left p-2">Class</th><th class="text-left p-2">Section</th><th class="text-left p-2">Approved</th><th class="text-left p-2">Card</th><th class="text-left p-2">Actions</th></tr>
+			</thead>
+			<tbody>
+				{% for s in page_obj %}
+				<tr class="border-b">
+					<td class="p-2">{{ forloop.counter0|add:start_index|add:1 }}</td>
+					<td class="p-2"><a class="text-blue-700" href="{% url 'students:student_detail' s.id %}">{{ s.name }}</a></td>
+					<td class="p-2">{{ s.roll_no }}</td>
+					<td class="p-2">{{ s.class_name }}</td>
+					<td class="p-2">{{ s.section }}</td>
+					<td class="p-2">{{ s.is_approved|yesno:"Yes,No" }}</td>
+					<td class="p-2">{% if s.card_generated %}<span class="text-emerald-700">Generated</span>{% else %}<span class="text-gray-500">No</span>{% endif %}</td>
+					<td class="p-2">
+						{% if is_admin %}
+							<a class="text-indigo-700 mr-2" href="{% url 'students:student_edit' s.id %}">Edit</a>
+							<a class="text-red-700 mr-2" href="{% url 'students:student_delete' s.id %}">Delete</a>
+							<a class="text-emerald-700" href="{% url 'students:generate_card' s.id %}">Generate ID</a>
+						{% endif %}
+					</td>
+				</tr>
+				{% empty %}
+				<tr><td class="p-4" colspan="8">No students found.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+
+	<div class="flex justify-between items-center mt-4">
+		<div>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>
+		<div class="space-x-2">
+			{% if page_obj.has_previous %}
+				<a class="px-3 py-1 border rounded" href="?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}&class_name={{ class_name }}&section={{ section }}&roll_no={{ roll_no }}&view={{ view_mode }}">Prev</a>
+			{% endif %}
+			{% if page_obj.has_next %}
+				<a class="px-3 py-1 border rounded" href="?page={{ page_obj.next_page_number }}&per_page={{ per_page }}&class_name={{ class_name }}&section={{ section }}&roll_no={{ roll_no }}&view={{ view_mode }}">Next</a>
+			{% endif %}
+		</div>
+	</div>
+</div>
+{% endblock %}

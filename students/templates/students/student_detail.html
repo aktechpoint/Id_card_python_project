@@ -1,0 +1,39 @@
+<!-- students/templates/students/student_detail.html -->
+{% extends "base.html" %}
+{% block title %}Student Detail{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow">
+	<div class="flex gap-6">
+		<div>
+			{% if student.image %}
+				<img src="{{ student.image.url }}" class="w-40 h-52 object-cover rounded">
+			{% else %}
+				<div class="w-40 h-52 bg-gray-100 grid place-items-center rounded">No Photo</div>
+			{% endif %}
+		</div>
+		<div class="grow">
+			<h2 class="text-xl font-semibold mb-2">{{ student.name }}</h2>
+			<p>Roll: {{ student.roll_no }}</p>
+			<p>Class: {{ student.class_name }} | Section: {{ student.section }}</p>
+			<p>Father: {{ student.father_name }}</p>
+			<p>Mobile: {{ student.mobile_no }}</p>
+			<p>Email: {{ student.email }}</p>
+			<p>Approved: {{ student.is_approved|yesno:"Yes,No" }}</p>
+			<div class="mt-4">
+				{% if request.user.is_authenticated %}
+					{% if request.user.is_superadmin or request.user.is_school_admin or request.user.is_staff_member %}
+						<a href="{% url 'students:generate_card' student.id %}" class="bg-emerald-600 text-white px-4 py-2 rounded">Generate ID</a>
+						<a href="{% url 'students:student_edit' student.id %}" class="ml-2 px-4 py-2 border rounded">Edit</a>
+						{% with latest_log=student.idcardgenerationlog_set.last %}
+							{% if latest_log %}
+								<a href="{% url 'students:student_pdf' student.id %}" class="ml-2 px-4 py-2 border rounded">Download PDF</a>
+								<a href="{% url 'students:mark_printed' latest_log.id %}" class="ml-2 px-4 py-2 border rounded">Mark Printed</a>
+							{% endif %}
+						{% endwith %}
+					{% endif %}
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

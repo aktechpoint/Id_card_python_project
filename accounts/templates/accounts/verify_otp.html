@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+  <div class="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+    
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+      Verify OTP
+    </h2>
+
+    {% if messages %}
+      <div class="mb-4">
+        {% for message in messages %}
+          <p class="text-center p-2 rounded text-sm 
+                    {% if message.tags == 'error' %} bg-red-100 text-red-700 
+                    {% elif message.tags == 'success' %} bg-green-100 text-green-700 
+                    {% endif %}">
+            {{ message }}
+          </p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Enter OTP</label>
+        <input type="text" name="otp" placeholder="Enter the OTP sent to your email"
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                      focus:ring-2 focus:ring-green-400 focus:border-green-400
+                      transition duration-200 outline-none"
+               required>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-green-600 text-white py-2.5 rounded-lg font-semibold
+                     shadow-md hover:bg-green-700 hover:shadow-lg
+                     transition duration-200">
+        Verify
+      </button>
+    </form>
+
+    <!-- Countdown + Resend OTP -->
+    <div class="mt-4 text-center">
+      <p id="countdown" class="text-gray-500 text-sm"></p>
+      <a id="resend-link" href="{% url 'resend_otp' %}"
+         class="hidden mt-3 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg 
+                shadow-md hover:bg-blue-700 transition duration-200">
+        Resend OTP
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let seconds = 120; // 2 minutes
+  let countdown = document.getElementById("countdown");
+  let resendLink = document.getElementById("resend-link");
+
+  function updateTimer() {
+    if (seconds > 0) {
+      countdown.innerText = "You can resend OTP in " + seconds + " seconds";
+      seconds--;
+      setTimeout(updateTimer, 1000);
+    } else {
+      countdown.innerText = "";
+      resendLink.classList.remove("hidden");
+    }
+  }
+  updateTimer();
+</script>
+{% endblock %}

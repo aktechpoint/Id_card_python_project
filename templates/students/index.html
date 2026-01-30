@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to School ID System{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+  <!-- Hero Section -->
+  <div class="text-center py-16 px-4">
+    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+      Welcome to <span class="text-blue-600">AbhishekIT</span>
+    </h1>
+    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+      A comprehensive solution for managing student identification cards, streamlining the process from creation to distribution.
+    </p>
+    <p class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">
+      “Learn here to lead everywhere.”
+    </p>
+    
+    {% if not user.is_authenticated %}
+    <div>
+      <a href="{% url 'students:student_submit' %}" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Student Registration</a>
+    </div>
+    {% else %}
+    <div>
+      <a href="{% url 'students:student_submit' %}" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Student Registration</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Student Registration CTA -->
+  <div class="max-w-4xl mx-auto px-4 py-16">
+    <div class="bg-white rounded-lg shadow-xl p-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Student Registration</h2>
+      <p class="text-gray-600 mb-6">Click below to register student details for ID card generation.</p>
+      <a href="{% url 'students:student_submit' %}"
+         class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+        Go to Registration Form
+      </a>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Key Features</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Student Management</h3>
+        <p class="text-gray-600">Easily add, edit, and manage student information with our intuitive interface.</p>
+      </div>
+      
+      <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">ID Card Generation</h3>
+        <p class="text-gray-600">Generate professional ID cards with student photos and details automatically.</p>
+      </div>
+      
+      <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Email Distribution</h3>
+        <p class="text-gray-600">Send ID cards directly to students via email for instant access.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Goal Section -->
+  <div class="max-w-5xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-lg shadow p-8">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4 text-center">Our Goal</h2>
+      <p class="text-gray-700 leading-relaxed text-lg text-center">
+        We empower students to build strong careers in development by making registration seamless,
+        learning resources accessible, and ID management effortless.
+      </p>
+    </div>
+  </div>
+
+
+
+  <!-- Featured Courses -->
+  {% if courses %}
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-3xl font-bold text-gray-900">Featured Courses</h2>
+      <a href="{% url 'students:course_list' %}" class="text-blue-600 hover:underline">View all</a>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for course in courses %}
+      <a href="{% url 'students:course_detail' course.slug %}" class="block bg-white rounded-lg shadow hover:shadow-lg transition">
+        {% if course.thumbnail %}
+        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-44 object-cover rounded-t-lg">
+        {% endif %}
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">{{ course.title }}</h3>
+          {% if course.short_description %}
+          <p class="text-gray-600 mt-1 line-clamp-2">{{ course.short_description }}</p>
+          {% endif %}
+          <div class="mt-2 font-semibold text-blue-700">₹ {{ course.price }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Gallery Preview -->
+  {% if albums %}
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-3xl font-bold text-gray-900">Student Gallery</h2>
+      <a href="{% url 'students:gallery_list' %}" class="text-blue-600 hover:underline">View all</a>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for album in albums %}
+      <a href="{% url 'students:gallery_detail' album.slug %}" class="block bg-white rounded-lg shadow hover:shadow-lg transition">
+        {% if album.cover_image %}
+        <img src="{{ album.cover_image.url }}" alt="{{ album.title }}" class="w-full h-44 object-cover rounded-t-lg">
+        {% endif %}
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">{{ album.title }}</h3>
+          {% if album.description %}
+          <p class="text-gray-600 mt-1 line-clamp-2">{{ album.description }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Featured Courses Section (replacing schools) -->
+  {% if courses %}
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Popular Courses</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for course in courses %}
+      <a href="{% url 'students:course_detail' course.slug %}" class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+        {% if course.thumbnail %}
+        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-48 object-cover">
+        {% endif %}
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-1">{{ course.title }}</h3>
+          {% if course.short_description %}
+          <p class="text-gray-600 line-clamp-2">{{ course.short_description }}</p>
+          {% endif %}
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-blue-700 font-semibold">₹ {{ course.price }}</span>
+            {% if course.start_date %}
+            <span class="text-sm text-gray-500">Starts {{ course.start_date|date:'M d, Y' }}</span>
+          {% endif %}
+        </div>
+      </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- CTA Section -->
+  <div class="text-center py-16 px-4">
+    <h2 class="text-3xl font-bold text-gray-900 mb-6">Ready to Get Started?</h2>
+    <p class="text-xl text-gray-600 mb-8">
+      Join our platform and streamline your student ID card management process.
+    </p>
+    
+    {% if not user.is_authenticated %}
+    <a href="{% url 'login' %}" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+      Access Dashboard
+    </a>
+    {% else %}
+    <a href="{% url 'students:dashboard' %}" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+      Go to Dashboard
+    </a>
+    {% endif %}
+  </div>
+  <!-- Footer -->
+  <footer class="bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">About</h3>
+        <p class="text-gray-600">Student registration and ID card platform to support your learning journey.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">Quick Links</h3>
+        <ul class="text-gray-600 space-y-1">
+          <li><a class="hover:text-blue-600" href="{% url 'students:student_submit' %}">Student Registration</a></li>
+          <li><a class="hover:text-blue-600" href="{% url 'students:course_list' %}">Courses</a></li>
+          <li><a class="hover:text-blue-600" href="{% url 'students:gallery_list' %}">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">Contact</h3>
+        <p class="text-gray-600">Have questions? Reach out any time.</p>
+      </div>
+    </div>
+    <div class="border-t">
+      <div class="max-w-6xl mx-auto px-4 py-4 text-sm text-gray-500">© {{ now|default:2025 }} School ID System</div>
+    </div>
+  </footer>
+
+  
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+  // Welcome loader
+  document.addEventListener('DOMContentLoaded', function() {
+    const registerUrl = "{% url 'register_student' %}";
+    const loader = document.createElement('div');
+    loader.id = 'welcomeLoader';
+    loader.className = 'fixed inset-0 bg-white flex items-center justify-center z-50';
+    loader.innerHTML = `
+      <div class="flex flex-col items-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
+        <div class="mt-3 text-gray-700 font-semibold">Loading...</div>
+      </div>`;
+    document.body.appendChild(loader);
+    setTimeout(() => loader.remove(), 1200);
+
+    // Welcome popup after loader
+    setTimeout(() => {
+      const popup = document.createElement('div');
+      popup.className = 'fixed inset-0 bg-gray-900/50 flex items-center justify-center z-40';
+      popup.innerHTML = `
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-md">
+          <h3 class="text-xl font-semibold mb-2">Welcome!</h3>
+          <p class="text-gray-600">We are glad you're here. Start with student registration or explore courses.</p>
+          <div class="mt-4 flex gap-3 justify-end">
+            <a href="${registerUrl}" class="bg-blue-600 text-white px-4 py-2 rounded">Register</a>
+            <button id="closeWelcome" class="px-4 py-2 border rounded">Close</button>
+          </div>
+        </div>`;
+      document.body.appendChild(popup);
+      document.getElementById('closeWelcome').addEventListener('click', () => popup.remove());
+    }, 1300);
+
+    // Simple chatbot
+    const bot = document.createElement('div');
+    bot.className = 'fixed bottom-4 right-4 z-30';
+    bot.innerHTML = `
+      <div id="botPanel" class="hidden bg-white w-72 rounded-lg shadow-xl overflow-hidden">
+        <div class="bg-blue-600 text-white px-4 py-2">Assistant</div>
+        <div class="p-3 h-48 overflow-y-auto" id="botMessages">
+          <div class="text-sm text-gray-700">👋 Welcome! How can I help you today?</div>
+        </div>
+        <div class="p-2 border-t">
+          <input id="botInput" type="text" class="w-full border rounded px-2 py-1" placeholder="Type a message..."/>
+        </div>
+      </div>
+      <button id="botToggle" class="bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center">💬</button>`;
+    document.body.appendChild(bot);
+    const toggle = document.getElementById('botToggle');
+    const panel = document.getElementById('botPanel');
+    toggle.addEventListener('click', () => panel.classList.toggle('hidden'));
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="bg-white rounded-lg shadow-xl p-8">
+    <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">{{ title }}</h1>
+    
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+      
+      <!-- School Name -->
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">School Name *</label>
+        <input type="text" name="name" id="name" required 
+               value="{{ form.name.value|default:'' }}"
+               class="w-full px-3 py-2 border {% if form.name.errors %}border-red-500{% else %}border-gray-300{% endif %} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+               placeholder="Enter school name">
+        {% if form.name.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.name.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <!-- School Logo -->
+      <div>
+        <label for="logo" class="block text-sm font-medium text-gray-700 mb-2">School Logo</label>
+        {% if form.logo.value %}
+          <div class="mb-4">
+            <p class="text-sm text-gray-500 mb-2">Current logo:</p>
+            <img src="{{ form.logo.value.url }}" alt="Current logo" class="w-32 h-32 object-contain border rounded-lg">
+          </div>
+        {% endif %}
+        <input type="file" name="logo" id="logo" accept="image/*" 
+               class="w-full px-3 py-2 border {% if form.logo.errors %}border-red-500{% else %}border-gray-300{% endif %} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <p class="text-sm text-gray-500 mt-1">Upload a school logo (JPG, PNG, GIF)</p>
+        {% if form.logo.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.logo.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <!-- Address -->
+      <div>
+        <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+        <textarea name="address" id="address" rows="4"
+                  class="w-full px-3 py-2 border {% if form.address.errors %}border-red-500{% else %}border-gray-300{% endif %} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter school address">{{ form.address.value|default:'' }}</textarea>
+        {% if form.address.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.address.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <!-- Contact -->
+      <div>
+        <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">Contact Information</label>
+        <input type="text" name="contact" id="contact" 
+               value="{{ form.contact.value|default:'' }}"
+               class="w-full px-3 py-2 border {% if form.contact.errors %}border-red-500{% else %}border-gray-300{% endif %} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+               placeholder="Enter contact number or email">
+        {% if form.contact.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.contact.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="flex justify-between pt-6">
+        <a href="{% url 'students:school_list' %}" 
+           class="bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition duration-200">
+          Cancel
+        </a>
+        <button type="submit" 
+                class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+          {% if form.instance.pk %}Update School{% else %}Create School{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

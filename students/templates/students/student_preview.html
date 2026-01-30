@@ -1,0 +1,22 @@
+<!-- students/templates/students/student_preview.html -->
+{% extends "students/base.html" %}
+{% block title %}Preview{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-2xl">
+	<h1 class="text-xl font-semibold mb-4">Preview Your Details</h1>
+	<dl class="grid grid-cols-3 gap-2">
+		{% for k, v in data.items %}
+			<dt class="font-medium capitalize">{{ k|replace:"_"," " }}</dt>
+			<dd class="col-span-2">{{ v }}</dd>
+		{% endfor %}
+	</dl>
+	<form method="post" enctype="multipart/form-data" class="mt-4">
+		{% csrf_token %}
+		{{ form.as_p }}
+		<div class="flex gap-2">
+			<button name="confirm" value="1" class="bg-blue-600 text-white px-4 py-2 rounded">Submit</button>
+			<a href="{% url 'students:student_submit' %}" class="px-4 py-2 border rounded">Edit</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

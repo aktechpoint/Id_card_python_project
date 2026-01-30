@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-10">
+  <div class="max-w-6xl mx-auto px-4">
+    <h1 class="text-3xl font-bold mb-6">Gallery</h1>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for album in albums %}
+      <a href="{% url 'students:gallery_detail' album.slug %}" class="block bg-white rounded shadow hover:shadow-lg transition">
+        {% if album.cover_image %}
+        <img src="{{ album.cover_image.url }}" alt="{{ album.title }}" class="w-full h-48 object-cover rounded-t">
+        {% endif %}
+        <div class="p-4">
+          <h2 class="text-xl font-semibold">{{ album.title }}</h2>
+          {% if album.description %}
+          <p class="text-gray-600 mt-2 line-clamp-2">{{ album.description }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% empty %}
+      <p>No albums yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

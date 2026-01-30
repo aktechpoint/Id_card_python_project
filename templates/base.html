@@ -1,0 +1,172 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+  <title>{% block title %}School ID System{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Toggle dropdown
+    function toggleDropdown() {
+      document.getElementById("profileDropdown").classList.toggle("hidden");
+    }
+
+    // Close dropdown if clicked outside
+    window.addEventListener("click", function(e) {
+      const dropdown = document.getElementById("profileDropdown");
+      const button = document.getElementById("profileButton");
+      if (dropdown && !dropdown.contains(e.target) && !button.contains(e.target)) {
+        dropdown.classList.add("hidden");
+      }
+    });
+  </script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <!-- Navbar -->
+  <nav class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <!-- Left -->
+      <!-- <div class="flex gap-4">
+        <a href="{% url 'students:index' %}" class="font-bold text-blue-600">AbhishekIT</a>
+        <a href="{% url 'students:course_list' %}" class="text-gray-700 hover:text-blue-600">Courses</a>
+        <a href="{% url 'students:gallery_list' %}" class="text-gray-700 hover:text-blue-600">Gallery</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'students:dashboard' %}" class="text-gray-700 hover:text-blue-600">Dashboard</a>
+          <a href="{% url 'students:student_list' %}" class="text-gray-700 hover:text-blue-600">Students</a>
+          <a href="{% url 'students:student_create' %}" class="text-gray-700 hover:text-blue-600">Add Student</a>
+
+          {% if user.is_superuser or user.is_school_admin or user.is_staff_member %}
+            <a href="{% url 'students:upload_excel' %}" class="text-gray-700 hover:text-blue-600">Upload Excel</a>
+            <a href="{% url 'students:school_list' %}" class="text-gray-700 hover:text-blue-600">Schools</a>
+            <a href="{% url 'students:school_create' %}" class="text-gray-700 hover:text-blue-600">Add School</a>
+            <a href="{% url 'students:generate_cards_batch' %}" class="text-gray-700 hover:text-blue-600">Generate Batch</a>
+            <a href="{% url 'students:course_add' %}" class="text-gray-700 hover:text-blue-600">Add Course</a>
+            <a href="{% url 'students:gallery_add' %}" class="text-gray-700 hover:text-blue-600">Add Album</a>
+          {% endif %}
+        {% else %}
+        {% endif %}
+      </div> -->
+      <!-- Left -->
+          <div class="flex gap-4">
+              <a href="{% url 'students:index' %}" class="font-bold text-blue-600">AbhishekIT</a>
+              <a href="{% url 'students:course_list' %}" class="text-gray-700 hover:text-blue-600">Courses</a>
+              <a href="{% url 'students:gallery_list' %}" class="text-gray-700 hover:text-blue-600">Gallery</a>
+
+              {% if user.is_authenticated %}
+                  <a href="{% url 'students:dashboard' %}" class="text-gray-700 hover:text-blue-600">Dashboard</a>
+
+                  {% if not user.is_student %}
+                      <!-- Only Admins, Staff, Superadmin -->
+                      <a href="{% url 'students:student_list' %}" class="text-gray-700 hover:text-blue-600">Students</a>
+                      <a href="{% url 'students:student_create' %}" class="text-gray-700 hover:text-blue-600">Add Student</a>
+                      <a href="{% url 'students:upload_excel' %}" class="text-gray-700 hover:text-blue-600">Upload Excel</a>
+                      <a href="{% url 'students:school_list' %}" class="text-gray-700 hover:text-blue-600">Schools</a>
+                      <a href="{% url 'students:school_create' %}" class="text-gray-700 hover:text-blue-600">Add School</a>
+                      <a href="{% url 'students:generate_cards_batch' %}" class="text-gray-700 hover:text-blue-600">Generate Batch</a>
+                      <a href="{% url 'students:course_add' %}" class="text-gray-700 hover:text-blue-600">Add Course</a>
+                      <a href="{% url 'students:gallery_add' %}" class="text-gray-700 hover:text-blue-600">Add Album</a>
+                  {% endif %}
+              {% endif %}
+          </div>
+
+
+      <!-- Right -->
+      <div class="flex items-center space-x-4">
+        {% if user.is_authenticated %}
+          <!-- Profile dropdown -->
+          <div class="relative">
+            <button id="profileButton" onclick="toggleDropdown()" class="flex items-center focus:outline-none">
+              <span class="mr-2 text-gray-700">Hi, {{ user.username }}</span>
+              <svg class="w-8 h-8 rounded-full bg-blue-100 p-1 text-blue-600" 
+                   fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" 
+                      d="M5.121 17.804A9 9 0 1119.07 8.93M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <!-- Dropdown Menu -->
+            <div id="profileDropdown" class="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg hidden z-50">
+                {% if not user.is_student %}
+                    <a href="{% url 'create_user' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Create User</a>
+                    <a href="{% url 'students:school_create' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Add School</a>
+                    <a href="{% url 'students:school_list' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">View Schools</a>
+                {% endif %}
+                <a href="{% url 'change_password' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Change Password</a>
+                <a href="{% url 'logout' %}" class="block px-4 py-2 text-red-600 hover:bg-red-100">Logout</a>
+            </div>
+
+          </div>
+        {% else %}
+          <a href="{% url 'login' %}" class="text-blue-600 hover:text-blue-800">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+
+    <!-- Social Media Aside -->
+<aside class="fixed top-1/3 left-0 z-40">
+  <div class="flex flex-col space-y-3 p-2 bg-white shadow-lg rounded-r-lg">
+    
+    <!-- WhatsApp Channel -->
+    <a href="https://whatsapp.com/channel/0029Vab0Mj9IN9ixbiGXum44" target="_blank" class="text-green-600 hover:text-green-800" title="WhatsApp Channel">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.04 2C6.51 2 2 6.23 2 11.5c0 2.2.82 4.22 2.19 5.79L2 22l4.9-1.28A10.3 10.3 0 0012.04 21c5.53 0 10.04-4.23 10.04-9.5S17.57 2 12.04 2zm.06 17.26c-1.56 0-3.03-.42-4.28-1.15l-.3-.18-2.55.66.68-2.42-.2-.31a7.28 7.28 0 01-1.16-3.99c0-4.08 3.47-7.4 7.71-7.4 4.25 0 7.71 3.32 7.71 7.4s-3.46 7.39-7.71 7.39z"/>
+      </svg>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/abhishek-kumar-6b8380279?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-blue-700 hover:text-blue-900" title="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4.98 3.5A2.5 2.5 0 002.5 6a2.5 2.5 0 002.48 2.5 2.5 2.5 0 002.52-2.5A2.5 2.5 0 004.98 3.5zM2.5 21h5V9h-5v12zM9.5 9v12h5v-6.5c0-1.93 2.5-2.08 2.5 0V21h5v-7c0-5.52-6-5.31-7.5-2.6V9h-5z"/>
+      </svg>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/channel/UCjeVpJMrRADYp4PHiLql9tA/about" target="_blank" class="text-red-600 hover:text-red-800" title="YouTube">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19.615 3.184a3.003 3.003 0 012.122 2.122C22.5 7.725 22.5 12 22.5 12s0 4.275-.763 6.694a3.003 3.003 0 01-2.122 2.122C17.275 22.5 12 22.5 12 22.5s-5.275 0-7.694-.684a3.003 3.003 0 01-2.122-2.122C1.5 16.275 1.5 12 1.5 12s0-4.275.684-6.694a3.003 3.003 0 012.122-2.122C6.725 1.5 12 1.5 12 1.5s5.275 0 7.615.684zM10 8v8l6-4-6-4z"/>
+      </svg>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/ak_k_62" target="_blank" class="text-pink-600 hover:text-pink-800" title="Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm9.25 2a1 1 0 110 2 1 1 0 010-2zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/>
+      </svg>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://facebook.com/aktechuniverse" target="_blank" class="text-blue-600 hover:text-blue-800" title="Facebook">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22 12a10 10 0 10-11.5 9.9V15h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v6.9A10 10 0 0022 12z"/>
+      </svg>
+    </a>
+
+  </div>
+</aside>
+
+  <!-- Flash Messages -->
+  <div class="max-w-6xl mx-auto p-4">
+    {% for message in messages %}
+      <div class="mb-3 p-3 rounded 
+        {% if message.tags == 'success' %}
+          bg-green-100 text-green-800
+        {% elif message.tags == 'error' %}
+          bg-red-100 text-red-800
+        {% else %}
+          bg-blue-100 text-blue-800
+        {% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+
+    <!-- Page Content -->
+    {% block content %}{% endblock %}
+  </div>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

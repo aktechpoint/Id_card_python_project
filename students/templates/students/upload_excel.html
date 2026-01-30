@@ -1,0 +1,17 @@
+<!-- students/templates/students/upload_excel.html -->
+{% extends "base.html" %}
+{% block title %}Upload Excel{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl">
+	<h1 class="text-xl font-semibold mb-4">Upload Students (Excel)</h1>
+	<form method="post" enctype="multipart/form-data" class="space-y-4">
+		{% csrf_token %}
+		{{ form.as_p }}
+		<button class="bg-blue-600 text-white px-4 py-2 rounded">Upload</button>
+	</form>
+	<div class="mt-4 text-sm text-gray-600">
+		Expected headers: name, roll_no, class_name, section, father_name, issue_date, valid_till, mobile_no, email
+	</div>
+</div>
+{% endblock %}
+
